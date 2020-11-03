@@ -11,9 +11,9 @@ These are the most important medium term ideas for what we should be working on.
 
 Here are some short-term projects that would be great to have and might be a good way of getting familiar with the code base without having to take on too big a project.
 * The simulator has a growing set of inspectors that display the state of simulation and allow click-on-field access to other inspectors; so far we have  
-\ \ \ \ \ \ \ \ a stack frame inspector, displaying receiver, method and local variable oops and classes  
-\ \ \ \ \ \ \ \ a processor inspector, displaying register contents and abstract names and the current instruction  
-\ \ \ \ \ \ \ \ a bytecode method inspector showing bytecodes  
+ -- a stack frame inspector, displaying receiver, method and local variable oops and classes  
+ -- a processor inspector, displaying register contents and abstract names and the current instruction  
+ -- a bytecode method inspector showing bytecodes  
 It would be great to have a JITted method inspector.  Even better would be to extend the framework to handle modified fields generically.  Currently the processor inspector highlights the registers that changed value since the last update (either as the result of a single step, a run of code, or as an explicit assignment to the processor).  This idea of updating fields when they change could also apply to the frame inspector and a JITed code inspector (since code is modified in maintaining in-line caches, in updating object pointers embedded in machine code during garbage collection, etc).  So a general inspector framework which managed monitoring the underlying data structure (be it memory or a processor simulator, etc) to automate highlighting on change would make adding new inspectors easier and richer.
 
 * Cogit, the JIT, has substantial "disassembly decoration" facilities that make it much easier to read the generated machine code than in usual development environments.  To display JITted code, machine code is disassembled into assembler and then the assembly is parsed to extract addresses, register names, frame offsets and the like, which get added to the assembler as inserted names.  The parsing of assembler is completely ad hoc and increasingly messy.  It would be lovely to have a general tokenizing parser that dealt with all assembler syntaxes and radically simplified the decoration code, which is a very useful but sprawling mess.
