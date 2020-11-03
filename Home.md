@@ -11,3 +11,5 @@ These are the most important medium term ideas for what we should be working on.
 
 Here are some short-term projects that would be great to have and might be a good way of getting familiar with the code base without having to take on too big a project.
 * Cogit, the JIT, has substantial "disassembly decoration" facilities that make it much easier to read the generated machine code than in usual development environments.  To display JITted code, machine code is disassembled into assembler and then the assembly is parsed to extract addresses, register names, frame offsets and the like, which get added to the assembler as inserted names.  The parsing of assembler is completely ad hoc and increasingly messy.  It would be lovely to have a general tokenizing parser that dealt with all assembler syntaxes and radically simplified the decoration code, which is a very useful but sprawling mess.
+
+If you are interested in any of these projects and want to know how to get started please drop into the OpenSmalltalk-VM mailing list (http://lists.squeakfoundation.org/mailman/listinfo/vm-dev) and we can help get you started.
